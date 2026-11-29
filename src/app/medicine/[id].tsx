@@ -7,18 +7,19 @@ import { Button } from "@/components/ui/button";
 import { MedicineDetailsView } from "@/features/medicines/ui/views/medicine-details-view";
 import { useMedicine } from "@/features/medicines/hooks/details/use-medicine";
 import { useSetMedicineDetailsHeader } from "@/features/medicines/hooks/details/use-set-medicine-details-header";
-import { deleteMedicine } from "@/features/medicines/mutations/medicine-mutations";
+import { useConfirmDeleteMedicine } from "@/features/medicines/hooks/use-confirm-delete-medicine";
 import {
   setPackageStatus,
   updatePackageExpiry,
 } from "@/features/medicines/mutations/package-mutations";
-import { confirmDestructive, runSafely } from "@/lib/alerts";
+import { runSafely } from "@/lib/alerts";
 
 export default function MedicineDetailsScreen() {
   const { t } = useTranslation();
   const params = useLocalSearchParams<{ id: string }>();
   const id = Number(params.id);
   const { data, error, isLoading } = useMedicine(id);
+  const confirmDelete = useConfirmDeleteMedicine();
 
   const openEdit = () =>
     router.push({
@@ -56,18 +57,7 @@ export default function MedicineDetailsScreen() {
 
   const { medicine } = data;
 
-  const handleDelete = () =>
-    confirmDestructive({
-      title: t("medicineDetails.deleteConfirmTitle"),
-      message: t("medicineDetails.deleteConfirmMessage", {
-        name: medicine.name,
-      }),
-      confirmLabel: t("medicineDetails.deleteConfirm"),
-      onConfirm: () => {
-        router.back();
-        runSafely(() => deleteMedicine(medicine.id));
-      },
-    });
+  const handleDelete = () => confirmDelete(medicine, () => router.back());
 
   return (
     <MedicineDetailsView

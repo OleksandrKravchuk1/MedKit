@@ -9,20 +9,14 @@ import { AddMedicineFab } from "../components/list/add-medicine-fab";
 import { MedicineCard } from "../components/list/medicine-card";
 
 export type MedicineListViewProps = {
-  /** Medicines to show, already filtered and sorted. */
   items: MedicineListItem[];
-  /** No medicines at all (not just none matching the filter). */
   isEmpty: boolean;
-  /** The tag filter is on: an empty list offers to reset it. */
   isFiltered: boolean;
   onAdd: () => void;
   onOpenMedicine: (id: number) => void;
+  onDeleteMedicine: (item: MedicineListItem) => void;
 };
 
-/**
- * Medicines list: cards, the empty state and the add button (FAB on
- * Android; on iOS "+" is in the navigation bar).
- */
 export function MedicineListView({
   items,
   isEmpty,
