@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { LoadingView } from "@/components/feedback/loading-view";
 import { StateView } from "@/components/feedback/state-view";
 import { useMedicineFilter } from "@/features/medicines/hooks/list/use-medicine-filter";
+import { useConfirmDeleteMedicine } from "@/features/medicines/hooks/use-confirm-delete-medicine";
 import { useMedicineList } from "@/features/medicines/hooks/list/use-medicine-list";
 import { MedicineListView } from "@/features/medicines/ui/views/medicine-list-view";
 import { filterMedicines } from "@/features/medicines/utils/medicine-list";
@@ -12,6 +13,7 @@ export default function MedicinesScreen() {
   const { t } = useTranslation();
   const { data: medicines, error, isLoading } = useMedicineList();
   const { activeTagIds, isActive } = useMedicineFilter();
+  const confirmDelete = useConfirmDeleteMedicine();
 
   if (error) {
     return (
@@ -34,6 +36,7 @@ export default function MedicinesScreen() {
       onOpenMedicine={(id) =>
         router.push({ pathname: "/medicine/[id]", params: { id: String(id) } })
       }
+      onDeleteMedicine={(item) => confirmDelete(item)}
     />
   );
 }
