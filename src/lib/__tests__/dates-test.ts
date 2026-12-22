@@ -1,4 +1,4 @@
-import { getExpiryStatus, getReminderDate, toLastDayOfMonth } from "./dates";
+import { getExpiryStatus, getReminderDate, toLastDayOfMonth } from "../dates";
 
 /** Local date and time: tests don't depend on the machine's time zone. */
 function at(year: number, month: number, day: number, hours = 0, minutes = 0) {

@@ -2,7 +2,7 @@ import {
   parseLanguage,
   parseNotifyTime,
   parseRemindDays,
-} from "./settings-parsers";
+} from "../settings-parsers";
 
 describe("parseRemindDays", () => {
   it.each([

@@ -1,11 +1,11 @@
 import type { Medicine } from "@/db/schema";
 
-import { EMPTY_MEDICINE_FORM } from "../constants/medicine-form-constants";
+import { EMPTY_MEDICINE_FORM } from "../../constants/medicine-form-constants";
 import {
   toFormValues,
   toMedicineInput,
   toPackageInput,
-} from "./medicine-form-mappers";
+} from "../medicine-form-mappers";
 
 const medicine: Medicine = {
   id: 1,

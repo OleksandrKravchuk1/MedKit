@@ -1,4 +1,4 @@
-import { pluralCategory } from "./plural";
+import { pluralCategory } from "../plural";
 
 describe("pluralCategory", () => {
   describe("uk", () => {
