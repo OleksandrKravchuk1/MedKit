@@ -1,6 +1,6 @@
-import { EMPTY_MEDICINE_FORM } from "../constants/medicine-form-constants";
-import type { MedicineFormValues } from "../types/medicine-types";
-import { createMedicineFormSchema } from "./medicine-form-schema";
+import { EMPTY_MEDICINE_FORM } from "../../constants/medicine-form-constants";
+import type { MedicineFormValues } from "../../types/medicine-types";
+import { createMedicineFormSchema } from "../medicine-form-schema";
 
 const valid: MedicineFormValues = {
   ...EMPTY_MEDICINE_FORM,

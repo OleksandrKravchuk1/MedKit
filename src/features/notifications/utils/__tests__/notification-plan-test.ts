@@ -1,5 +1,5 @@
-import type { ReminderPackage } from "../types/notification-types";
-import { buildNotificationPlan } from "./notification-plan";
+import type { ReminderPackage } from "../../types/notification-types";
+import { buildNotificationPlan } from "../notification-plan";
 
 /** Local date and time: tests don't depend on the machine's time zone. */
 function at(year: number, month: number, day: number, hours = 0, minutes = 0) {
