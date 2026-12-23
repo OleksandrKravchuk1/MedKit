@@ -31,15 +31,16 @@ src/
   app/          # тільки екрани (Expo Router); вкладки з власним Stack: (tabs)/(medicines), (tabs)/settings
   db/           # schema.ts, client.ts, seed.ts, use-database-ready.ts
   lib/          # чиста логіка без React: dates.ts, cn.ts, alerts.ts, notifications.ts; далі gs1.ts
-  features/     # medicines/, tags/, settings/, notifications/; будова фічі — нижче
+  features/     # medicines/, tags/, settings/, notifications/, onboarding/, scanner/; будова фічі — нижче
   components/
     ui/         # базові елементи: button, chip, fab
     form/       # поля форм: text-field, date-field, date-picker, stepper, field, form-scroll-view
-    feedback/   # стани: state-view, loading-view, placeholder-screen
+    feedback/   # стани: state-view, loading-view, error-fallback
   constants/    # доменні значення (medicine, settings, tags) і тема (theme.ts)
   hooks/        # спільні хуки без доменної логіки: use-theme-colors, use-today, use-form-header-buttons
   i18n/         # index.ts, format.ts, plural.ts, locales/{uk,en}.json
 drizzle/        # згенеровані міграції (корінь)
+languages/      # переклади системних текстів iOS (дозвіл камери), підключені в app.json → locales
 drizzle.config.ts  # schema: './src/db/schema.ts', out: './drizzle', dialect: 'sqlite', driver: 'expo'
 ```
 

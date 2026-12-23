@@ -1,8 +1,27 @@
+import { router, Stack } from "expo-router";
 import { useTranslation } from "react-i18next";
 
-import { PlaceholderScreen } from "@/components/feedback/placeholder-screen";
+import { ScannerView } from "@/features/scanner/ui/views/scanner-view";
 
 export default function ScannerScreen() {
   const { t } = useTranslation();
-  return <PlaceholderScreen title={t("navigation.scanner")} stage={4} />;
+
+  return (
+    <>
+      <Stack.Screen
+        options={{
+          // iOS modals have no back button.
+          unstable_headerLeftItems: () => [
+            {
+              type: "button",
+              label: t("common.close"),
+              icon: { type: "sfSymbol", name: "xmark" },
+              onPress: () => router.back(),
+            },
+          ],
+        }}
+      />
+      <ScannerView />
+    </>
+  );
 }

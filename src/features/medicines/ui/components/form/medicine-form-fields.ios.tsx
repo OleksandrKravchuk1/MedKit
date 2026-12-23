@@ -1,4 +1,5 @@
 import {
+  Button,
   DatePicker,
   Form,
   Host,
@@ -47,6 +48,7 @@ import type { MedicineFormFieldsProps } from "./medicine-form-fields";
 export function MedicineFormFields({
   showPackage,
   locked,
+  onScan,
 }: MedicineFormFieldsProps) {
   const { t } = useTranslation();
   const { colors } = useThemeColors();
@@ -104,6 +106,16 @@ export function MedicineFormFields({
                 name: getValues("name"),
               })}
             </Text>
+          </Section>
+        ) : null}
+
+        {onScan ? (
+          <Section>
+            <Button
+              label={t("medicineForm.scan")}
+              systemImage="barcode.viewfinder"
+              onPress={onScan}
+            />
           </Section>
         ) : null}
 

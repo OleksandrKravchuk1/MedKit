@@ -15,6 +15,8 @@ type MedicineFormProps = {
   submitLabel: string;
   /** Saves the values; returns true on success (the form then closes). */
   onSubmit: (values: MedicineFormValues) => boolean;
+  /** Opens the code scanner; without it the scan button is hidden. */
+  onScan?: () => void;
   /** Leaves the form: after a successful save or on Cancel. */
   onClose: () => void;
 };
@@ -30,6 +32,7 @@ export function MedicineForm({
   addingPackage = false,
   submitLabel,
   onSubmit,
+  onScan,
   onClose,
 }: MedicineFormProps) {
   const isCreate = mode === "create";
@@ -59,7 +62,11 @@ export function MedicineForm({
 
   return (
     <FormProvider {...form}>
-      <MedicineFormFields showPackage={isCreate} locked={addingPackage} />
+      <MedicineFormFields
+        showPackage={isCreate}
+        locked={addingPackage}
+        onScan={onScan}
+      />
     </FormProvider>
   );
 }
