@@ -97,7 +97,8 @@
     "submitCreate": "Save",
     "submitAddPackage": "Add",
     "submitEdit": "Save",
-    "saveFailed": "Could not save"
+    "saveFailed": "Could not save",
+    "scan": "Scan code"
   },
   "validation": {
     "nameRequired": "Enter a name",
@@ -137,9 +138,6 @@
     "markDiscarded": "Discarded",
     "restore": "Restore",
     "batch": "batch {{batch}}"
-  },
-  "placeholder": {
-    "comingInStage": "Coming in stage {{stage}}"
   },
   "search": {
     "placeholder": "Medicine name",
@@ -213,5 +211,16 @@
     },
     "notificationsNote": "For reminders, the app will ask for notification permission. You can change it any time in Settings.",
     "continue": "Continue"
+  },
+  "scanner": {
+    "hint": "Point the camera at a barcode or DataMatrix",
+    "permissionTitle": "Camera access needed",
+    "permissionDescription": "The camera is used only to scan codes on medicine packages.",
+    "continue": "Continue",
+    "openSettings": "Open settings",
+    "cameraFailed": "Could not start the camera",
+    "barcode": "Barcode",
+    "dataMatrix": "DataMatrix",
+    "scanAgain": "Scan again"
   }
 }

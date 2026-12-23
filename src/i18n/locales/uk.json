@@ -97,7 +97,8 @@
     "submitCreate": "Зберегти",
     "submitAddPackage": "Додати",
     "submitEdit": "Зберегти",
-    "saveFailed": "Не вдалося зберегти"
+    "saveFailed": "Не вдалося зберегти",
+    "scan": "Сканувати код"
   },
   "validation": {
     "nameRequired": "Вкажіть назву",
@@ -137,9 +138,6 @@
     "markDiscarded": "Викинув",
     "restore": "Повернути",
     "batch": "серія {{batch}}"
-  },
-  "placeholder": {
-    "comingInStage": "Буде реалізовано на етапі {{stage}}"
   },
   "search": {
     "placeholder": "Назва препарату",
@@ -213,5 +211,16 @@
     },
     "notificationsNote": "Для нагадувань застосунок попросить дозвіл на сповіщення. Змінити його можна будь-коли в налаштуваннях.",
     "continue": "Продовжити"
+  },
+  "scanner": {
+    "hint": "Наведіть камеру на штрихкод або DataMatrix",
+    "permissionTitle": "Потрібен доступ до камери",
+    "permissionDescription": "Камера потрібна лише для сканування кодів на упаковках ліків.",
+    "continue": "Продовжити",
+    "openSettings": "Відкрити налаштування",
+    "cameraFailed": "Не вдалося запустити камеру",
+    "barcode": "Штрихкод",
+    "dataMatrix": "DataMatrix",
+    "scanAgain": "Сканувати ще раз"
   }
 }

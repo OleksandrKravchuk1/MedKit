@@ -46,6 +46,7 @@ function CreateMedicineForm() {
           t("medicineForm.saveFailed"),
         )
       }
+      onScan={() => router.push("/scanner")}
       onClose={() => router.back()}
     />
   );
@@ -81,6 +82,7 @@ function AddPackageForm({ medicineId }: { medicineId: number }) {
           t("medicineForm.saveFailed"),
         )
       }
+      onScan={() => router.push("/scanner")}
       onClose={() => router.back()}
     />
   );

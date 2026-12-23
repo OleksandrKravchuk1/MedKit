@@ -1,0 +1,5 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "The camera is used to scan codes on medicine packages."
+  }
+}

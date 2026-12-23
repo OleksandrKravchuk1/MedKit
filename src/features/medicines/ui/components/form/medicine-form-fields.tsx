@@ -5,6 +5,7 @@ import { Text, View } from "react-native";
 import { FieldError, FieldLabel } from "@/components/form/field";
 import { FormScrollView } from "@/components/form/form-scroll-view";
 import { TextField } from "@/components/form/text-field";
+import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { MEDICINE_FORMS } from "@/constants/medicine";
 import { TagChips } from "@/features/tags/ui/components/tag-chips";
@@ -16,6 +17,8 @@ import { PackageFields } from "./package-fields";
 export type MedicineFormFieldsProps = {
   showPackage: boolean;
   locked: boolean;
+  /** Opens the code scanner; without it the scan button is hidden. */
+  onScan?: () => void;
 };
 
 /**
@@ -26,6 +29,7 @@ export type MedicineFormFieldsProps = {
 export function MedicineFormFields({
   showPackage,
   locked,
+  onScan,
 }: MedicineFormFieldsProps) {
   const { t } = useTranslation();
   const { data: tags } = useTags();
@@ -45,6 +49,14 @@ export function MedicineFormFields({
             {t("medicineForm.addingPackageNotice", { name: getValues("name") })}
           </Text>
         </View>
+      ) : null}
+
+      {onScan ? (
+        <Button
+          title={t("medicineForm.scan")}
+          variant="outline"
+          onPress={onScan}
+        />
       ) : null}
 
       <Controller
