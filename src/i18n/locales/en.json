@@ -98,7 +98,9 @@
     "submitAddPackage": "Add",
     "submitEdit": "Save",
     "saveFailed": "Could not save",
-    "scan": "Scan code"
+    "scan": "Scan code",
+    "scanned": "Scanned: {{code}}",
+    "scannedWithBatch": "Scanned: {{code}}, batch {{batch}}"
   },
   "validation": {
     "nameRequired": "Enter a name",
@@ -219,8 +221,14 @@
     "continue": "Continue",
     "openSettings": "Open settings",
     "cameraFailed": "Could not start the camera",
-    "barcode": "Barcode",
-    "dataMatrix": "DataMatrix",
+    "notRecognized": "Code not recognized",
+    "notRecognizedDescription": "This doesn't look like a code from a medicine package.",
+    "otherMedicineTitle": "This is a different medicine",
+    "otherMedicineMessage": "The code belongs to “{{name}}”, but you are adding a package to “{{current}}”.",
+    "otherMedicineConfirm": "Add to the other one",
+    "otherCodeTitle": "Different package code",
+    "otherCodeMessage": "The code doesn't match the one saved for “{{current}}”. Check that it is the same medicine.",
+    "otherCodeConfirm": "Add anyway",
     "scanAgain": "Scan again"
   }
 }

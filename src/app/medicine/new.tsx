@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { LoadingView } from "@/components/feedback/loading-view";
@@ -13,22 +14,49 @@ import {
   toPackageInput,
 } from "@/features/medicines/utils/medicine-form-mappers";
 import { useMedicine } from "@/features/medicines/hooks/details/use-medicine";
+import type { ScannedProduct } from "@/features/scanner/types/scanner-types";
 import { runSafely } from "@/lib/alerts";
 
 /**
  * /medicine/new                 — create a medicine with its first package.
  * /medicine/new?medicineId=<id> — add a package to an existing medicine.
+ * The scanner returns here with the scanned package in the other params.
  */
 export default function NewMedicineScreen() {
   const { medicineId } = useLocalSearchParams<{ medicineId?: string }>();
+  const scanned = useScannedProduct();
+
   return medicineId ? (
-    <AddPackageForm medicineId={Number(medicineId)} />
+    <AddPackageForm
+      // Remount if a scan switches to another medicine: defaultValues are read once.
+      key={medicineId}
+      medicineId={Number(medicineId)}
+      scanned={scanned}
+    />
   ) : (
-    <CreateMedicineForm />
+    <CreateMedicineForm scanned={scanned} />
   );
 }
 
-function CreateMedicineForm() {
+/** Package returned by the scanner; a new object only after a new scan. */
+function useScannedProduct(): ScannedProduct | null {
+  const { gtin, expiryDate, batch, scanId } = useLocalSearchParams<{
+    gtin?: string;
+    expiryDate?: string;
+    batch?: string;
+    scanId?: string;
+  }>();
+
+  return useMemo(
+    () =>
+      gtin && scanId
+        ? { gtin, expiryDate: expiryDate ?? null, batch: batch ?? null }
+        : null,
+    [gtin, expiryDate, batch, scanId],
+  );
+}
+
+function CreateMedicineForm({ scanned }: { scanned: ScannedProduct | null }) {
   const { t } = useTranslation();
 
   return (
@@ -47,12 +75,19 @@ function CreateMedicineForm() {
         )
       }
       onScan={() => router.push("/scanner")}
+      scanned={scanned}
       onClose={() => router.back()}
     />
   );
 }
 
-function AddPackageForm({ medicineId }: { medicineId: number }) {
+function AddPackageForm({
+  medicineId,
+  scanned,
+}: {
+  medicineId: number;
+  scanned: ScannedProduct | null;
+}) {
   const { t } = useTranslation();
   const { data, error, isLoading } = useMedicine(medicineId);
 
@@ -78,11 +113,17 @@ function AddPackageForm({ medicineId }: { medicineId: number }) {
       submitLabel={t("medicineForm.submitAddPackage")}
       onSubmit={(values) =>
         runSafely(
-          () => addPackage(medicine.id, toPackageInput(values)),
+          () => addPackage(medicine.id, toPackageInput(values), values.barcode),
           t("medicineForm.saveFailed"),
         )
       }
-      onScan={() => router.push("/scanner")}
+      onScan={() =>
+        router.push({
+          pathname: "/scanner",
+          params: { medicineId: String(medicine.id) },
+        })
+      }
+      scanned={scanned}
       onClose={() => router.back()}
     />
   );

@@ -42,6 +42,8 @@ export type MedicineInput = {
   dosage: string;
   notes: string;
   tagIds: number[];
+  /** GTIN-14, see toGtin14. */
+  barcode: string | null;
 };
 
 /** Package fields accepted by mutations. */

@@ -25,6 +25,8 @@ export const medicineFormSchema = z.object({
   dosage: optionalText(DOSAGE_MAX_LENGTH),
   notes: optionalText(NOTES_MAX_LENGTH),
   tagIds: z.array(z.number().int()),
+  barcode: z.string().nullable(),
+  batch: z.string().nullable(),
   // Package fields: required when creating, ignored when editing a medicine.
   expiryDate: z
     .string()

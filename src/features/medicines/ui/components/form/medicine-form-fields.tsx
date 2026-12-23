@@ -10,6 +10,7 @@ import { Chip } from "@/components/ui/chip";
 import { MEDICINE_FORMS } from "@/constants/medicine";
 import { TagChips } from "@/features/tags/ui/components/tag-chips";
 import { useTags } from "@/features/tags/hooks/use-tags";
+import type { ScannedProduct } from "@/features/scanner/types/scanner-types";
 
 import type { MedicineFormValues } from "../../../types/medicine-types";
 import { PackageFields } from "./package-fields";
@@ -19,6 +20,8 @@ export type MedicineFormFieldsProps = {
   locked: boolean;
   /** Opens the code scanner; without it the scan button is hidden. */
   onScan?: () => void;
+  /** Last scanned package, shown under the scan button. */
+  scanned: ScannedProduct | null;
 };
 
 /**
@@ -30,6 +33,7 @@ export function MedicineFormFields({
   showPackage,
   locked,
   onScan,
+  scanned,
 }: MedicineFormFieldsProps) {
   const { t } = useTranslation();
   const { data: tags } = useTags();
@@ -52,11 +56,23 @@ export function MedicineFormFields({
       ) : null}
 
       {onScan ? (
-        <Button
-          title={t("medicineForm.scan")}
-          variant="outline"
-          onPress={onScan}
-        />
+        <View className="gap-2">
+          <Button
+            title={t("medicineForm.scan")}
+            variant="outline"
+            onPress={onScan}
+          />
+          {scanned ? (
+            <Text className="text-sm text-muted">
+              {scanned.batch
+                ? t("medicineForm.scannedWithBatch", {
+                    code: scanned.gtin,
+                    batch: scanned.batch,
+                  })
+                : t("medicineForm.scanned", { code: scanned.gtin })}
+            </Text>
+          ) : null}
+        </View>
       ) : null}
 
       <Controller

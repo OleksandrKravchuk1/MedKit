@@ -19,6 +19,24 @@ export function runSafely(action: () => void, errorTitle?: string): boolean {
   }
 }
 
+/** Asks before continuing; `onCancel` runs when the user declines. */
+export function confirmAction(options: {
+  title: string;
+  message: string;
+  confirmLabel: string;
+  onConfirm: () => void;
+  onCancel: () => void;
+}) {
+  Alert.alert(options.title, options.message, [
+    {
+      text: i18n.t("common.cancel"),
+      style: "cancel",
+      onPress: options.onCancel,
+    },
+    { text: options.confirmLabel, onPress: options.onConfirm },
+  ]);
+}
+
 export function confirmDestructive(options: {
   title: string;
   message: string;

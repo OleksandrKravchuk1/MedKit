@@ -1,7 +1,8 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 
+import type { ScannedProduct } from "@/features/scanner/types/scanner-types";
 import { useFormHeaderButtons } from "@/hooks/use-form-header-buttons";
 
 import { createMedicineFormSchema } from "../../schemas/medicine-form-schema";
@@ -17,6 +18,8 @@ type MedicineFormProps = {
   onSubmit: (values: MedicineFormValues) => boolean;
   /** Opens the code scanner; without it the scan button is hidden. */
   onScan?: () => void;
+  /** Last scanned package; every new object is written into the form. */
+  scanned?: ScannedProduct | null;
   /** Leaves the form: after a successful save or on Cancel. */
   onClose: () => void;
 };
@@ -33,6 +36,7 @@ export function MedicineForm({
   submitLabel,
   onSubmit,
   onScan,
+  scanned = null,
   onClose,
 }: MedicineFormProps) {
   const isCreate = mode === "create";
@@ -45,6 +49,17 @@ export function MedicineForm({
     resolver: zodResolver(schema),
     defaultValues,
   });
+
+  const { setValue } = form;
+  useEffect(() => {
+    if (!scanned) return;
+    setValue("barcode", scanned.gtin);
+    setValue("batch", scanned.batch);
+    if (scanned.expiryDate) {
+      setValue("monthOnly", false);
+      setValue("expiryDate", scanned.expiryDate, { shouldValidate: true });
+    }
+  }, [scanned, setValue]);
 
   const saved = useRef(false);
   const save = () =>
@@ -66,6 +81,7 @@ export function MedicineForm({
         showPackage={isCreate}
         locked={addingPackage}
         onScan={onScan}
+        scanned={scanned}
       />
     </FormProvider>
   );
