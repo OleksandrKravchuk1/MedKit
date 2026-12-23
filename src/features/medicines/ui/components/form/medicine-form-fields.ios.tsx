@@ -49,6 +49,7 @@ export function MedicineFormFields({
   showPackage,
   locked,
   onScan,
+  scanned,
 }: MedicineFormFieldsProps) {
   const { t } = useTranslation();
   const { colors } = useThemeColors();
@@ -110,7 +111,20 @@ export function MedicineFormFields({
         ) : null}
 
         {onScan ? (
-          <Section>
+          <Section
+            footer={
+              scanned ? (
+                <Text>
+                  {scanned.batch
+                    ? t("medicineForm.scannedWithBatch", {
+                        code: scanned.gtin,
+                        batch: scanned.batch,
+                      })
+                    : t("medicineForm.scanned", { code: scanned.gtin })}
+                </Text>
+              ) : undefined
+            }
+          >
             <Button
               label={t("medicineForm.scan")}
               systemImage="barcode.viewfinder"

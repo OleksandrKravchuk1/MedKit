@@ -40,6 +40,15 @@ describe("toFormValues", () => {
   });
 });
 
+describe("barcode", () => {
+  it("survives editing a medicine", () => {
+    const barcode = "04006381333931";
+    const values = toFormValues({ ...medicine, barcode }, []);
+
+    expect(toMedicineInput(values).barcode).toBe(barcode);
+  });
+});
+
 describe("toMedicineInput", () => {
   it("keeps only medicine fields", () => {
     const input = toMedicineInput({
@@ -56,19 +65,25 @@ describe("toMedicineInput", () => {
       dosage: "",
       notes: "",
       tagIds: [10],
+      barcode: null,
     });
   });
 });
 
 describe("toPackageInput", () => {
-  it("takes expiry date and quantity", () => {
+  it("takes expiry date, quantity and batch", () => {
     const input = toPackageInput({
       ...EMPTY_MEDICINE_FORM,
       expiryDate: "2027-03-20",
       quantity: 3,
+      batch: "AB12",
     });
 
-    expect(input).toEqual({ expiryDate: "2027-03-20", quantity: 3 });
+    expect(input).toEqual({
+      expiryDate: "2027-03-20",
+      quantity: 3,
+      batch: "AB12",
+    });
   });
 
   it("throws without an expiry date", () => {

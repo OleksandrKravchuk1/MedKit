@@ -1,5 +1,5 @@
 import { CameraView } from "expo-camera";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
@@ -9,16 +9,39 @@ import { Button } from "@/components/ui/button";
 
 import { SCANNED_BARCODE_TYPES } from "../../constants/scanner-constants";
 import { useCameraAccess } from "../../hooks/use-camera-access";
-import type { ScannedCode } from "../../types/scanner-types";
+import type { ScannedCode, ScannedProduct } from "../../types/scanner-types";
+import { toScannedProduct } from "../../utils/scanned-product";
 import { ScanFrame } from "../components/scan-frame";
 import { ScanResultPanel } from "../components/scan-result-panel";
 
-/** Camera with an aiming frame; stops at the first code and shows it. */
-export function ScannerView() {
+type ScannerViewProps = {
+  /** Called once, with the first product code; the scanner then stays off. */
+  onScanned: (product: ScannedProduct) => void;
+};
+
+/** Camera with an aiming frame; other codes are shown with "scan again". */
+export function ScannerView({ onScanned }: ScannerViewProps) {
   const { t } = useTranslation();
   const { granted, canAskAgain, enable } = useCameraAccess();
-  const [code, setCode] = useState<ScannedCode | null>(null);
+  const [unrecognized, setUnrecognized] = useState<ScannedCode | null>(null);
+  // The camera reports the same code many times a second, also before the next
+  // render, so the lock is a ref: only the first code is handled.
+  const locked = useRef(false);
   const [mountError, setMountError] = useState<string | null>(null);
+
+  const handleCode = (code: ScannedCode) => {
+    if (locked.current) return;
+    locked.current = true;
+
+    const product = toScannedProduct(code);
+    if (product) onScanned(product);
+    else setUnrecognized(code);
+  };
+
+  const scanAgain = () => {
+    locked.current = false;
+    setUnrecognized(null);
+  };
 
   if (granted === null) return <LoadingView />;
 
@@ -54,17 +77,15 @@ export function ScannerView() {
       <CameraView
         style={{ flex: 1 }}
         barcodeScannerSettings={{ barcodeTypes: SCANNED_BARCODE_TYPES }}
-        // The camera reports the same code many times a second: the first one
-        // wins, and scanning is off until "scan again".
         onBarcodeScanned={
-          code
+          unrecognized
             ? undefined
-            : ({ type, data }) => setCode((prev) => prev ?? { type, data })
+            : ({ type, data }) => handleCode({ type, data })
         }
         onMountError={({ message }) => setMountError(message)}
       />
-      {code ? (
-        <ScanResultPanel code={code} onScanAgain={() => setCode(null)} />
+      {unrecognized ? (
+        <ScanResultPanel code={unrecognized} onScanAgain={scanAgain} />
       ) : (
         <ScanFrame />
       )}

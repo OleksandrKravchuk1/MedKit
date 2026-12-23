@@ -17,6 +17,8 @@ export const EMPTY_MEDICINE_FORM: MedicineFormValues = {
   dosage: "",
   notes: "",
   tagIds: [],
+  barcode: null,
+  batch: null,
   expiryDate: null,
   monthOnly: false,
   quantity: QUANTITY_MIN,

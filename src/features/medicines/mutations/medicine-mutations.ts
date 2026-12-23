@@ -56,6 +56,7 @@ function toMedicineRow(input: MedicineInput) {
     form: input.form,
     dosage: emptyToNull(input.dosage),
     notes: emptyToNull(input.notes),
+    barcode: input.barcode,
   };
 }
 

@@ -98,7 +98,9 @@
     "submitAddPackage": "Додати",
     "submitEdit": "Зберегти",
     "saveFailed": "Не вдалося зберегти",
-    "scan": "Сканувати код"
+    "scan": "Сканувати код",
+    "scanned": "Відскановано: {{code}}",
+    "scannedWithBatch": "Відскановано: {{code}}, серія {{batch}}"
   },
   "validation": {
     "nameRequired": "Вкажіть назву",
@@ -219,8 +221,14 @@
     "continue": "Продовжити",
     "openSettings": "Відкрити налаштування",
     "cameraFailed": "Не вдалося запустити камеру",
-    "barcode": "Штрихкод",
-    "dataMatrix": "DataMatrix",
+    "notRecognized": "Код не розпізнано",
+    "notRecognizedDescription": "Це не схоже на код упаковки ліків.",
+    "otherMedicineTitle": "Це інший препарат",
+    "otherMedicineMessage": "Код належить препарату «{{name}}», а ви додаєте упаковку до «{{current}}».",
+    "otherMedicineConfirm": "Додати до іншого",
+    "otherCodeTitle": "Інший код упаковки",
+    "otherCodeMessage": "Код не збігається зі збереженим для «{{current}}». Перевірте, чи це той самий препарат.",
+    "otherCodeConfirm": "Усе одно додати",
     "scanAgain": "Сканувати ще раз"
   }
 }

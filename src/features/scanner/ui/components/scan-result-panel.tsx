@@ -14,7 +14,7 @@ type ScanResultPanelProps = {
   onScanAgain: () => void;
 };
 
-/** Raw content of the scanned code, at the bottom of the scanner. */
+/** Shown at the bottom of the scanner when the code is not a product code. */
 export function ScanResultPanel({ code, onScanAgain }: ScanResultPanelProps) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
@@ -26,12 +26,13 @@ export function ScanResultPanel({ code, onScanAgain }: ScanResultPanelProps) {
       style={{ paddingBottom: insets.bottom + 24 }}
     >
       <View className="gap-1">
-        <Text className="text-sm text-muted">
-          {code.type === "datamatrix"
-            ? t("scanner.dataMatrix")
-            : t("scanner.barcode")}
+        <Text className="text-lg font-semibold text-foreground">
+          {t("scanner.notRecognized")}
         </Text>
-        <Text selectable className="text-lg font-semibold text-foreground">
+        <Text className="text-sm text-muted">
+          {t("scanner.notRecognizedDescription")}
+        </Text>
+        <Text selectable numberOfLines={3} className="text-sm text-muted">
           {code.data.replaceAll(GROUP_SEPARATOR, GROUP_SEPARATOR_SYMBOL)}
         </Text>
       </View>

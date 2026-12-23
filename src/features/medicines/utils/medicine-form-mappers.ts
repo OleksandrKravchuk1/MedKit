@@ -23,6 +23,7 @@ export function toFormValues(
     dosage: medicine.dosage ?? "",
     notes: medicine.notes ?? "",
     tagIds: tags.map((tag) => tag.id),
+    barcode: medicine.barcode,
   };
 }
 
@@ -33,6 +34,7 @@ export function toMedicineInput(values: MedicineFormValues): MedicineInput {
     dosage: values.dosage,
     notes: values.notes,
     tagIds: values.tagIds,
+    barcode: values.barcode,
   };
 }
 
@@ -41,5 +43,9 @@ export function toPackageInput(values: MedicineFormValues): PackageInput {
   if (!values.expiryDate) {
     throw new Error("toPackageInput: expiryDate is required");
   }
-  return { expiryDate: values.expiryDate, quantity: values.quantity };
+  return {
+    expiryDate: values.expiryDate,
+    quantity: values.quantity,
+    batch: values.batch,
+  };
 }

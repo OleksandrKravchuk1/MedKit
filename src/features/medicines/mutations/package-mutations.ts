@@ -1,8 +1,8 @@
-import { eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 
 import type { PackageStatus } from "@/constants/medicine";
 import { db, type Transaction } from "@/db/client";
-import { packages } from "@/db/schema";
+import { medicines, packages } from "@/db/schema";
 
 import type { PackageInput } from "../types/medicine-types";
 
@@ -11,8 +11,21 @@ import type { PackageInput } from "../types/medicine-types";
  * sync callback and queries run with .run() / .get(). Errors are thrown.
  */
 
-export function addPackage(medicineId: number, pkg: PackageInput): void {
-  db.transaction((tx) => insertPackage(tx, medicineId, pkg));
+/** A scanned `barcode` is saved to the medicine unless it already has one. */
+export function addPackage(
+  medicineId: number,
+  pkg: PackageInput,
+  barcode: string | null,
+): void {
+  db.transaction((tx) => {
+    insertPackage(tx, medicineId, pkg);
+    if (barcode !== null) {
+      tx.update(medicines)
+        .set({ barcode })
+        .where(and(eq(medicines.id, medicineId), isNull(medicines.barcode)))
+        .run();
+    }
+  });
 }
 
 export function setPackageStatus(
