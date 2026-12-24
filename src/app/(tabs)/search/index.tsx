@@ -10,7 +10,7 @@ import { useMedicineList } from "@/features/medicines/hooks/list/use-medicine-li
 import { filterMedicines } from "@/features/medicines/utils/medicine-list";
 
 export default function SearchScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { data: medicines, error, isLoading } = useMedicineList();
   const [query, setQuery] = useState("");
 
@@ -42,6 +42,9 @@ export default function SearchScreen() {
         }}
       />
       <FlatList
+        // Formatted texts (i18n.t outside hooks) are cached by React Compiler;
+        // a new key rebuilds them after a language change.
+        key={i18n.language}
         className="flex-1 bg-background"
         contentInsetAdjustmentBehavior="automatic"
         contentContainerClassName="pb-6 pt-4"

@@ -25,6 +25,10 @@ type TagFormProps = {
  * successful save. A duplicate name is shown on the name field.
  */
 export function TagForm({ defaultValues, onSubmit, onClose }: TagFormProps) {
+  // React Compiler would cache <FormProvider>: `form` is one mutable object, so
+  // the fields would never get a new formState and would not show errors.
+  "use no memo";
+
   const { t } = useTranslation();
   const form = useForm<TagFormValues>({
     resolver: zodResolver(tagFormSchema),

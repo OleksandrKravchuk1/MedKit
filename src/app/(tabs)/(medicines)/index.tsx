@@ -10,7 +10,7 @@ import { MedicineListView } from "@/features/medicines/ui/views/medicine-list-vi
 import { filterMedicines } from "@/features/medicines/utils/medicine-list";
 
 export default function MedicinesScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { data: medicines, error, isLoading } = useMedicineList();
   const { activeTagIds, isActive } = useMedicineFilter();
   const confirmDelete = useConfirmDeleteMedicine();
@@ -29,6 +29,9 @@ export default function MedicinesScreen() {
 
   return (
     <MedicineListView
+      // Formatted texts (i18n.t outside hooks) are cached by React Compiler;
+      // a new key rebuilds them after a language change.
+      key={i18n.language}
       items={filterMedicines(medicines, "", activeTagIds)}
       isEmpty={medicines.length === 0}
       isFiltered={isActive}
