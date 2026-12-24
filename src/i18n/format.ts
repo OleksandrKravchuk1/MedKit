@@ -3,6 +3,7 @@ import { enUS, uk } from "date-fns/locale";
 
 import { parseIsoDate } from "@/lib/dates";
 
+import { monthYearLabel } from "./calendar-labels";
 import i18n, { getCurrentLanguage, type AppLanguage } from "./index";
 import { pluralCategory } from "./plural";
 
@@ -28,6 +29,16 @@ export function formatDate(iso: string): string {
   return format(parseIsoDate(iso), "d MMMM yyyy", {
     locale: DATE_LOCALES[getCurrentLanguage()],
   });
+}
+
+/** '2026-12-31' -> 'Грудень 2026' / 'December 2026' */
+export function formatMonthYear(iso: string): string {
+  const date = parseIsoDate(iso);
+  return monthYearLabel(
+    date.getFullYear(),
+    date.getMonth(),
+    getCurrentLanguage(),
+  );
 }
 
 /** 'залишилось 12 днів' / 'прострочено 3 дні тому' / 'останній день' */

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 
-import { cn } from "@/lib/cn";
+import { useThemeColors } from "@/hooks/use-theme-colors";
 
 type SettingsRowProps = {
   label: string;
@@ -19,15 +19,15 @@ export function SettingsRow({
   trailing,
   onPress,
 }: SettingsRowProps) {
+  const { colors } = useThemeColors();
+
   return (
     <Pressable
       accessibilityRole={onPress ? "button" : undefined}
       disabled={!onPress}
       onPress={onPress}
-      className={cn(
-        "min-h-14 flex-row items-center gap-4 px-4 py-3",
-        onPress && "active:bg-subtle",
-      )}
+      android_ripple={onPress ? { color: colors.border } : undefined}
+      className="min-h-[56px] flex-row items-center gap-4 px-4 py-2"
     >
       {leading}
       <View className="flex-1">

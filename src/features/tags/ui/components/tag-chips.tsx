@@ -2,6 +2,7 @@ import { ScrollView, View } from "react-native";
 
 import { Chip } from "@/components/ui/chip";
 import type { Tag } from "@/db/schema";
+import { toggleId } from "@/lib/toggle-id";
 
 type TagChipsProps = {
   tags: Tag[];
@@ -20,20 +21,13 @@ export function TagChips({
   horizontal = false,
   disabled = false,
 }: TagChipsProps) {
-  const toggle = (id: number) =>
-    onChange(
-      selectedIds.includes(id)
-        ? selectedIds.filter((x) => x !== id)
-        : [...selectedIds, id],
-    );
-
   const chips = tags.map((tag) => (
     <Chip
       key={tag.id}
       label={tag.name}
       color={tag.color}
       selected={selectedIds.includes(tag.id)}
-      onPress={() => toggle(tag.id)}
+      onPress={() => onChange(toggleId(selectedIds, tag.id))}
       disabled={disabled}
     />
   ));
@@ -43,7 +37,7 @@ export function TagChips({
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerClassName="gap-2 px-4"
+        contentContainerClassName="gap-2 px-4 py-[8px]"
         keyboardShouldPersistTaps="handled"
       >
         {chips}
@@ -51,5 +45,8 @@ export function TagChips({
     );
   }
 
-  return <View className="flex-row flex-wrap gap-2">{chips}</View>;
+  // 8px of padding, taken back by the margin: room for the chips' 48dp touch target without extra spacing.
+  return (
+    <View className="-my-[8px] flex-row flex-wrap gap-2 py-[8px]">{chips}</View>
+  );
 }

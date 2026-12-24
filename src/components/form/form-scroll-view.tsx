@@ -1,7 +1,9 @@
 import { cssInterop } from "nativewind";
+import type { Ref } from "react";
 import {
   KeyboardAwareScrollView,
   type KeyboardAwareScrollViewProps,
+  type KeyboardAwareScrollViewRef,
 } from "react-native-keyboard-controller";
 
 // Third-party component: map className props to styles for NativeWind.
@@ -13,6 +15,7 @@ cssInterop(KeyboardAwareScrollView, {
 type FormScrollViewProps = KeyboardAwareScrollViewProps & {
   className?: string;
   contentContainerClassName?: string;
+  ref?: Ref<KeyboardAwareScrollViewRef>;
 };
 
 /**

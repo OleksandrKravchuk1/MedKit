@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -25,14 +25,18 @@ import { runSafely } from "@/lib/alerts";
 export default function NewMedicineScreen() {
   const { medicineId } = useLocalSearchParams<{ medicineId?: string }>();
   const scanned = useScannedProduct();
+  const { t } = useTranslation();
 
   return medicineId ? (
-    <AddPackageForm
-      // Remount if a scan switches to another medicine: defaultValues are read once.
-      key={medicineId}
-      medicineId={Number(medicineId)}
-      scanned={scanned}
-    />
+    <>
+      <Stack.Screen options={{ title: t("navigation.newPackage") }} />
+      <AddPackageForm
+        // Remount if a scan switches to another medicine: defaultValues are read once.
+        key={medicineId}
+        medicineId={Number(medicineId)}
+        scanned={scanned}
+      />
+    </>
   ) : (
     <CreateMedicineForm scanned={scanned} />
   );

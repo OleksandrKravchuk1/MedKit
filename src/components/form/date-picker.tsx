@@ -6,38 +6,42 @@ import { Button } from "@/components/ui/button";
 import { useThemeColors } from "@/hooks/use-theme-colors";
 import { getNativeLocale } from "@/i18n/format";
 
+import { CalendarDialog } from "./calendar-dialog";
+
 type DatePickerProps = {
   value: Date;
   onChange: (date: Date) => void;
   onClose: () => void;
+  /** Android: choose only year and month (the month's last day). */
+  monthOnly?: boolean;
 };
 
 /**
  * Platform date picker, rendered while open:
- * - Android: Material dialog, opens on mount; closes after a choice or cancel
+ * - Android: own calendar dialog, opens on mount; closes after Done or cancel
  *   (cancel doesn't call onChange).
  * - iOS: inline calendar (the @expo/ui picker is always inline); Done commits
  *   the shown date and closes.
  */
-export function DatePicker({ value, onChange, onClose }: DatePickerProps) {
+export function DatePicker({
+  value,
+  onChange,
+  onClose,
+  monthOnly,
+}: DatePickerProps) {
   const { t } = useTranslation();
   const { scheme, colors } = useThemeColors();
 
   if (Platform.OS === "android") {
     return (
-      <DateTimePicker
+      <CalendarDialog
         value={value}
-        mode="date"
-        presentation="dialog"
-        themeVariant={scheme}
-        accentColor={colors.primary}
-        positiveButton={{ label: t("common.done") }}
-        negativeButton={{ label: t("common.cancel") }}
-        onValueChange={(_, selected) => {
+        monthOnly={monthOnly}
+        onConfirm={(date) => {
           onClose();
-          onChange(selected);
+          onChange(date);
         }}
-        onDismiss={onClose}
+        onCancel={onClose}
       />
     );
   }

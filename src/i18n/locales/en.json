@@ -12,6 +12,7 @@
     "medicines": "Medicines",
     "settings": "Settings",
     "newMedicine": "New medicine",
+    "newPackage": "New package",
     "medicine": "Medicine",
     "editMedicine": "Edit medicine",
     "scanner": "Scanner",
@@ -61,7 +62,12 @@
     }
   },
   "datePicker": {
-    "placeholder": "Pick a date"
+    "placeholder": "Pick a date",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "previousYear": "Previous year",
+    "nextYear": "Next year",
+    "chooseYear": "Choose year"
   },
   "medicineList": {
     "loadFailed": "Could not load medicines",
@@ -188,6 +194,7 @@
     "editTitle": "Edit tag",
     "name": "Name",
     "color": "Color",
+    "colorCode": "Color code",
     "saveFailed": "Could not save the tag",
     "loadFailed": "Could not load the tag",
     "notFound": "Tag not found"
