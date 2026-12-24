@@ -64,7 +64,9 @@ export default function RootLayout() {
   // Schedule only after onboarding: by then the permission is answered.
   useNotificationSync(ready && onboarding.done);
   useReminderTap(ready && onboarding.done, (medicineId) =>
-    router.push({
+    // navigate, not push: if this medicine's screen is already on top, reuse it
+    // instead of stacking a duplicate.
+    router.navigate({
       pathname: "/medicine/[id]",
       params: { id: String(medicineId) },
     }),
