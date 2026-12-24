@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Button } from "@/components/ui/button";
+import { ComposeButton } from "@/components/ui/compose-button";
 
 import { ONBOARDING_FEATURES } from "../../constants/onboarding-constants";
 import { OnboardingFeatureRow } from "../components/onboarding-feature-row";
@@ -36,11 +36,10 @@ export function OnboardingView({ onContinue, isBusy }: OnboardingViewProps) {
         <Text className="text-center text-sm text-muted">
           {t("onboarding.notificationsNote")}
         </Text>
-        <Button
+        <ComposeButton
           title={t("onboarding.continue")}
           onPress={onContinue}
           loading={isBusy}
-          size="lg"
         />
       </View>
     </View>

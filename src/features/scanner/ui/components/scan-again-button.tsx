@@ -1,14 +1,14 @@
 import { useTranslation } from "react-i18next";
 
-import { Button } from "@/components/ui/button";
+import { ComposeButton } from "@/components/ui/compose-button";
 
 export type ScanAgainButtonProps = {
   onPress: () => void;
 };
 
-/** Android; iOS uses scan-again-button.ios.tsx (native SwiftUI button). */
+/** Android (Material 3); iOS uses scan-again-button.ios.tsx (SwiftUI). */
 export function ScanAgainButton({ onPress }: ScanAgainButtonProps) {
   const { t } = useTranslation();
 
-  return <Button title={t("scanner.scanAgain")} onPress={onPress} size="lg" />;
+  return <ComposeButton title={t("scanner.scanAgain")} onPress={onPress} />;
 }

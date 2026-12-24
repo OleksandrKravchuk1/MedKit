@@ -53,6 +53,13 @@
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
+      ],
+      [
+        "./plugins/with-android-theme",
+        {
+          "light": { "accent": "#2563EB", "dialog": "#FFFFFF" },
+          "dark": { "accent": "#0A84FF", "dialog": "#1C1C1E" }
+        }
       ]
     ],
     "experiments": {
