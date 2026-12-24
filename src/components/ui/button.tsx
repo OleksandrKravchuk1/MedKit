@@ -86,7 +86,15 @@ export function Button({
       ) : (
         icon
       )}
-      <Text className={cn("font-semibold", SIZE[size].label, LABEL[variant])}>
+      {/* Android measures a content-sized label a fraction of a pixel too narrow
+          from its second mount on, which wraps and clips the last word. */}
+      <Text
+        className={cn(
+          "android:px-px font-semibold",
+          SIZE[size].label,
+          LABEL[variant],
+        )}
+      >
         {title}
       </Text>
     </Pressable>
