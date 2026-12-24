@@ -1,13 +1,12 @@
-import { DateTimePicker } from "@expo/ui/community/datetime-picker";
 import Constants from "expo-constants";
 import { SymbolView } from "expo-symbols";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, ScrollView, View } from "react-native";
+import { ScrollView, View } from "react-native";
 
 import { LoadingView } from "@/components/feedback/loading-view";
-import { Button } from "@/components/ui/button";
-import { Chip } from "@/components/ui/chip";
+import { SelectField } from "@/components/form/select-field";
+import { TimePickerDialog } from "@/components/form/time-picker-dialog";
 import {
   LANGUAGE_SETTINGS,
   REMIND_DAYS_MAX,
@@ -29,6 +28,7 @@ import {
   setNotifyTime,
   setRemindDaysBefore,
 } from "../../mutations/settings-mutations";
+import { SettingsIconButton } from "../components/settings-icon-button";
 import { SettingsRow } from "../components/settings-row";
 import { SettingsSection } from "../components/settings-section";
 
@@ -40,7 +40,7 @@ export type SettingsViewProps = {
 /** Android: settings as Material-style cards of rows. */
 export function SettingsView({ onOpenTag, onAddTag }: SettingsViewProps) {
   const { t } = useTranslation();
-  const { scheme, colors } = useThemeColors();
+  const { colors } = useThemeColors();
   const { data: tags } = useTags();
   const confirmDeleteTag = useConfirmDeleteTag();
   const { data: settings, isLoading } = useSettings();
@@ -97,24 +97,30 @@ export function SettingsView({ onOpenTag, onAddTag }: SettingsViewProps) {
           label={formatRemindDaysBefore(days)}
           trailing={
             <View className="flex-row gap-2">
-              <Button
-                title="−"
-                variant="secondary"
-                size="sm"
+              <SettingsIconButton
+                tonal
                 accessibilityLabel={`${formatRemindDaysBefore(days)} −1`}
                 disabled={days <= REMIND_DAYS_MIN}
                 onPress={() => changeDays(days - 1)}
-                className="w-11"
-              />
-              <Button
-                title="+"
-                variant="secondary"
-                size="sm"
+              >
+                <SymbolView
+                  name={{ ios: "minus", android: "remove", web: "remove" }}
+                  tintColor={colors.foreground}
+                  size={22}
+                />
+              </SettingsIconButton>
+              <SettingsIconButton
+                tonal
                 accessibilityLabel={`${formatRemindDaysBefore(days)} +1`}
                 disabled={days >= REMIND_DAYS_MAX}
                 onPress={() => changeDays(days + 1)}
-                className="w-11"
-              />
+              >
+                <SymbolView
+                  name={{ ios: "plus", android: "add", web: "add" }}
+                  tintColor={colors.foreground}
+                  size={22}
+                />
+              </SettingsIconButton>
             </View>
           }
         />
@@ -126,33 +132,24 @@ export function SettingsView({ onOpenTag, onAddTag }: SettingsViewProps) {
       </SettingsSection>
 
       {timePickerOpen ? (
-        <DateTimePicker
+        <TimePickerDialog
           value={timeToDate(settings.notifyTime)}
-          mode="time"
-          is24Hour
-          presentation="dialog"
-          themeVariant={scheme}
-          accentColor={colors.primary}
-          positiveButton={{ label: t("common.done") }}
-          negativeButton={{ label: t("common.cancel") }}
-          onValueChange={(_, selected) => {
-            setTimePickerOpen(false);
-            runSafely(() => setNotifyTime(selected));
-          }}
-          onDismiss={() => setTimePickerOpen(false)}
+          onChange={(date) => runSafely(() => setNotifyTime(date))}
+          onClose={() => setTimePickerOpen(false)}
         />
       ) : null}
 
       <SettingsSection title={t("settings.sectionLanguage")}>
-        <View className="flex-row flex-wrap gap-2 p-4">
-          {LANGUAGE_SETTINGS.map((value) => (
-            <Chip
-              key={value}
-              label={languageLabels[value]}
-              selected={settings.language === value}
-              onPress={() => changeLanguage(value)}
-            />
-          ))}
+        <View className="px-4 py-3">
+          <SelectField
+            label={t("settings.language")}
+            value={settings.language}
+            options={LANGUAGE_SETTINGS.map((value) => ({
+              value,
+              label: languageLabels[value],
+            }))}
+            onChange={changeLanguage}
+          />
         </View>
       </SettingsSection>
 
@@ -169,19 +166,16 @@ export function SettingsView({ onOpenTag, onAddTag }: SettingsViewProps) {
               />
             }
             trailing={
-              <Pressable
-                accessibilityRole="button"
+              <SettingsIconButton
                 accessibilityLabel={t("settings.deleteTag")}
-                hitSlop={12}
                 onPress={() => confirmDeleteTag(item)}
-                className="active:opacity-60"
               >
                 <SymbolView
                   name={{ ios: "trash", android: "delete", web: "delete" }}
                   tintColor={colors.muted}
                   size={22}
                 />
-              </Pressable>
+              </SettingsIconButton>
             }
           />
         ))}

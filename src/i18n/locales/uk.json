@@ -12,6 +12,7 @@
     "medicines": "Ліки",
     "settings": "Налаштування",
     "newMedicine": "Новий препарат",
+    "newPackage": "Нова упаковка",
     "medicine": "Препарат",
     "editMedicine": "Редагування",
     "scanner": "Сканер",
@@ -61,7 +62,12 @@
     }
   },
   "datePicker": {
-    "placeholder": "Обрати дату"
+    "placeholder": "Обрати дату",
+    "previousMonth": "Попередній місяць",
+    "nextMonth": "Наступний місяць",
+    "previousYear": "Попередній рік",
+    "nextYear": "Наступний рік",
+    "chooseYear": "Обрати рік"
   },
   "medicineList": {
     "loadFailed": "Не вдалося завантажити ліки",
@@ -188,6 +194,7 @@
     "editTitle": "Редагування тегу",
     "name": "Назва",
     "color": "Колір",
+    "colorCode": "Код кольору",
     "saveFailed": "Не вдалося зберегти тег",
     "loadFailed": "Не вдалося завантажити тег",
     "notFound": "Тег не знайдено"

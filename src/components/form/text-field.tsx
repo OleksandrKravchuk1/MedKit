@@ -1,9 +1,15 @@
-import { TextInput, View, type TextInputProps } from "react-native";
+import { useRef, useState } from "react";
+import {
+  Pressable,
+  TextInput,
+  type TextInputInstance,
+  type TextInputProps,
+} from "react-native";
 
 import { useThemeColors } from "@/hooks/use-theme-colors";
 import { cn } from "@/lib/cn";
 
-import { FieldError, FieldLabel } from "./field";
+import { OutlinedFieldFrame } from "./field";
 
 type TextFieldProps = TextInputProps & {
   label: string;
@@ -15,26 +21,50 @@ export function TextField({
   label,
   error,
   editable = true,
+  onFocus,
+  onBlur,
   ...inputProps
 }: TextFieldProps) {
   const { colors } = useThemeColors();
+  const input = useRef<TextInputInstance>(null);
+  const [focused, setFocused] = useState(false);
 
   return (
-    <View>
-      <FieldLabel>{label}</FieldLabel>
-      <TextInput
-        placeholderTextColor={colors.placeholder}
-        editable={editable}
-        // text-[14px] instead of text-sm/base: those also set lineHeight,
-        // which makes iOS text inputs shift vertically while typing.
-        className={cn(
-          "rounded-xl border px-3 py-3 text-[14px] text-foreground",
-          error ? "border-danger" : "border-input",
-          editable ? "bg-card" : "bg-subtle text-muted",
-        )}
-        {...inputProps}
-      />
-      <FieldError message={error} />
-    </View>
+    // Not accessible: screen readers go straight to the input inside.
+    <Pressable
+      accessible={false}
+      disabled={!editable}
+      onPress={() => input.current?.focus()}
+    >
+      <OutlinedFieldFrame
+        label={label}
+        error={error}
+        disabled={!editable}
+        focused={focused}
+      >
+        <TextInput
+          ref={input}
+          accessibilityLabel={label}
+          placeholderTextColor={colors.placeholder}
+          underlineColorAndroid="transparent"
+          editable={editable}
+          onFocus={(event) => {
+            setFocused(true);
+            onFocus?.(event);
+          }}
+          onBlur={(event) => {
+            setFocused(false);
+            onBlur?.(event);
+          }}
+          // text-[16px] instead of text-sm/base: those also set lineHeight,
+          // which makes iOS text inputs shift vertically while typing.
+          className={cn(
+            "px-0 py-[8px] text-[16px]",
+            editable ? "text-foreground" : "text-muted",
+          )}
+          {...inputProps}
+        />
+      </OutlinedFieldFrame>
+    </Pressable>
   );
 }

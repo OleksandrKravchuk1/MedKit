@@ -14,7 +14,7 @@ export type TagSelectRowProps = {
   separator?: boolean;
 };
 
-/** Row of a grouped list: colour dot, tag name and a checkmark when selected. */
+/** Material 3 list row: colour dot, tag name and a checkbox. */
 export function TagSelectRow({
   tag,
   selected,
@@ -31,28 +31,35 @@ export function TagSelectRow({
       accessibilityLabel={tag.name}
       onPress={onPress}
       disabled={disabled}
-      className={cn("active:bg-subtle", disabled && "opacity-50")}
+      android_ripple={{ color: colors.border }}
+      className={cn(
+        "min-h-[56px] flex-row items-center gap-4 px-4 py-3",
+        separator && "border-t border-border",
+        disabled && "opacity-50",
+      )}
     >
       <View
-        className={cn(
-          "ml-5 flex-row items-center py-5 pr-5",
-          separator && "border-t border-border",
-        )}
-      >
-        <View
-          className="mr-4 h-3.5 w-3.5 rounded-full"
-          style={{ backgroundColor: tag.color }}
-        />
-        <Text className="flex-1 text-lg text-foreground">{tag.name}</Text>
-        {selected ? (
-          <SymbolView
-            name={{ ios: "checkmark", android: "check", web: "check" }}
-            weight="semibold"
-            tintColor={colors.primary}
-            size={20}
-          />
-        ) : null}
-      </View>
+        className="h-4 w-4 rounded-full"
+        style={{ backgroundColor: tag.color }}
+      />
+      <Text className="flex-1 text-base text-foreground">{tag.name}</Text>
+      <SymbolView
+        name={
+          selected
+            ? {
+                ios: "checkmark.square.fill",
+                android: "check_box",
+                web: "check_box",
+              }
+            : {
+                ios: "square",
+                android: "check_box_outline_blank",
+                web: "check_box_outline_blank",
+              }
+        }
+        tintColor={selected ? colors.primary : colors.muted}
+        size={24}
+      />
     </Pressable>
   );
 }

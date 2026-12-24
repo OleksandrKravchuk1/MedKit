@@ -1,9 +1,12 @@
-import { TextInput, View } from "react-native";
+import { SymbolView } from "expo-symbols";
+import { useState } from "react";
+import { Pressable, Text, TextInput, View } from "react-native";
 
-import { Button } from "@/components/ui/button";
+import { useThemeColors } from "@/hooks/use-theme-colors";
 import { cn } from "@/lib/cn";
+import { canStep, stepValue } from "@/lib/stepper";
 
-import { FieldError, FieldLabel } from "./field";
+import { OutlinedFieldFrame } from "./field";
 
 type StepperProps = {
   label: string;
@@ -26,16 +29,16 @@ export function Stepper({
   max = 999,
   error,
 }: StepperProps) {
+  const [focused, setFocused] = useState(false);
+
   return (
-    <View>
-      <FieldLabel>{label}</FieldLabel>
-      <View className="flex-row items-center gap-3">
-        <Button
-          title="−"
-          variant="secondary"
+    <OutlinedFieldFrame label={label} error={error} focused={focused}>
+      <View className="flex-row items-center">
+        <StepButton
+          delta={-1}
           accessibilityLabel={`${label} −1`}
-          onPress={() => onChange(Math.max(min, (value || min) - 1))}
-          className="w-12"
+          disabled={!canStep(value, -1, min, max)}
+          onPress={() => onChange(stepValue(value, -1, min, max))}
         />
         <TextInput
           accessibilityLabel={label}
@@ -44,23 +47,66 @@ export function Stepper({
             const n = parseInt(text.replace(/\D/g, ""), 10);
             onChange(Number.isNaN(n) ? 0 : n);
           }}
-          onBlur={onBlur}
+          onFocus={() => setFocused(true)}
+          onBlur={() => {
+            setFocused(false);
+            onBlur?.();
+          }}
           keyboardType="number-pad"
           maxLength={String(max).length}
-          className={cn(
-            "w-16 rounded-xl border bg-card py-3 text-center text-[14px] text-foreground",
-            error ? "border-danger" : "border-input",
-          )}
+          underlineColorAndroid="transparent"
+          className="min-h-[48px] flex-1 p-0 text-center text-[16px] text-foreground"
         />
-        <Button
-          title="+"
-          variant="secondary"
+        <StepButton
+          delta={1}
           accessibilityLabel={`${label} +1`}
-          onPress={() => onChange(Math.min(max, (value || 0) + 1))}
-          className="w-12"
+          disabled={!canStep(value, 1, min, max)}
+          onPress={() => onChange(stepValue(value, 1, min, max))}
         />
       </View>
-      <FieldError message={error} />
-    </View>
+    </OutlinedFieldFrame>
+  );
+}
+
+type StepButtonProps = {
+  delta: 1 | -1;
+  accessibilityLabel: string;
+  disabled: boolean;
+  onPress: () => void;
+};
+
+function StepButton({
+  delta,
+  accessibilityLabel,
+  disabled,
+  onPress,
+}: StepButtonProps) {
+  const { colors } = useThemeColors();
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      className={cn(
+        "h-[48px] w-[48px] items-center justify-center rounded-full active:bg-subtle",
+        disabled && "opacity-40",
+      )}
+    >
+      <SymbolView
+        name={
+          delta < 0
+            ? { ios: "minus", android: "remove", web: "remove" }
+            : { ios: "plus", android: "add", web: "add" }
+        }
+        tintColor={colors.primary}
+        size={24}
+        fallback={
+          <Text className="text-2xl text-primary">{delta < 0 ? "−" : "+"}</Text>
+        }
+      />
+    </Pressable>
   );
 }

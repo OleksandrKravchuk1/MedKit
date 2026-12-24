@@ -1,7 +1,9 @@
 import { z } from "zod";
 
-import { HEX_COLOR_PATTERN, TAG_NAME_MAX_LENGTH } from "@/constants/tags";
+import { TAG_NAME_MAX_LENGTH } from "@/constants/tags";
 import { msg } from "@/i18n/msg";
+
+import { normalizeTagColor } from "../utils/tag-color";
 
 export const tagFormSchema = z.object({
   name: z
@@ -9,5 +11,10 @@ export const tagFormSchema = z.object({
     .trim()
     .min(1, msg("validation.nameRequired"))
     .max(TAG_NAME_MAX_LENGTH, msg("validation.tooLong")),
-  color: z.string().regex(HEX_COLOR_PATTERN, msg("validation.invalidColor")),
+  color: z.string().transform((text, ctx) => {
+    const color = normalizeTagColor(text);
+    if (color) return color;
+    ctx.addIssue({ code: "custom", message: msg("validation.invalidColor") });
+    return z.NEVER;
+  }),
 });
