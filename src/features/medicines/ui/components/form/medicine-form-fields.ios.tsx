@@ -115,12 +115,18 @@ export function MedicineFormFields({
             footer={
               scanned ? (
                 <Text>
-                  {scanned.batch
-                    ? t("medicineForm.scannedWithBatch", {
-                        code: scanned.gtin,
-                        batch: scanned.batch,
-                      })
-                    : t("medicineForm.scanned", { code: scanned.gtin })}
+                  {[
+                    scanned.batch
+                      ? t("medicineForm.scannedWithBatch", {
+                          code: scanned.gtin,
+                          batch: scanned.batch,
+                        })
+                      : t("medicineForm.scanned", { code: scanned.gtin }),
+                    // A known code opens the form with the medicine locked.
+                    locked ? null : t("medicineForm.scannedNew"),
+                  ]
+                    .filter(Boolean)
+                    .join("\n")}
                 </Text>
               ) : undefined
             }

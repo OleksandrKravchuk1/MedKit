@@ -100,7 +100,8 @@
     "saveFailed": "Could not save",
     "scan": "Scan code",
     "scanned": "Scanned: {{code}}",
-    "scannedWithBatch": "Scanned: {{code}}, batch {{batch}}"
+    "scannedWithBatch": "Scanned: {{code}}, batch {{batch}}",
+    "scannedNew": "This code is not in your medicine kit yet. Enter the name once, and it will be filled in after the next scan."
   },
   "validation": {
     "nameRequired": "Enter a name",

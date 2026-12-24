@@ -1,3 +1,5 @@
+import type { ColorSchemeName } from "@/constants/theme";
+
 import type { ListExpiryStatus } from "../types/medicine-types";
 
 /*
@@ -21,4 +23,23 @@ export const STATUS_TEXT_CLASS: Record<ListExpiryStatus, string> = {
   soon: "text-amber-700 dark:text-amber-400",
   expired: "text-red-600 dark:text-red-400",
   none: "text-muted",
+};
+
+/** The same colours for icons, which take a colour value and not a class. */
+export const STATUS_ICON_COLOR: Record<
+  ColorSchemeName,
+  Record<ListExpiryStatus, string>
+> = {
+  light: {
+    ok: "#16A34A",
+    soon: "#D97706",
+    expired: "#DC2626",
+    none: "#6B7280",
+  },
+  dark: {
+    ok: "#4ADE80",
+    soon: "#FBBF24",
+    expired: "#F87171",
+    none: "#9CA3AF",
+  },
 };

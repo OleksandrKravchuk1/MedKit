@@ -72,6 +72,12 @@ export function MedicineFormFields({
                 : t("medicineForm.scanned", { code: scanned.gtin })}
             </Text>
           ) : null}
+          {/* A known code opens the form with the medicine locked. */}
+          {scanned && !locked ? (
+            <Text className="text-sm text-muted">
+              {t("medicineForm.scannedNew")}
+            </Text>
+          ) : null}
         </View>
       ) : null}
 

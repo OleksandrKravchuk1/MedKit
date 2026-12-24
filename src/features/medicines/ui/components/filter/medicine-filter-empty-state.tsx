@@ -12,6 +12,7 @@ export function MedicineFilterEmptyState() {
 
   return (
     <StateView
+      icon="filter_alt_off"
       title={t("medicineList.noResultsTitle")}
       description={t("medicineList.noResultsDescription")}
       action={

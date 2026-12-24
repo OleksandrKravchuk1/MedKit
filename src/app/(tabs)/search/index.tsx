@@ -1,7 +1,7 @@
 import { router, Stack } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FlatList } from "react-native";
+import { FlatList, View } from "react-native";
 
 import { LoadingView } from "@/components/feedback/loading-view";
 import { StateView } from "@/components/feedback/state-view";
@@ -55,26 +55,30 @@ export default function SearchScreen() {
         ListEmptyComponent={
           trimmed ? (
             <StateView
+              icon="search_off"
               title={t("search.noResultsTitle")}
               description={t("search.noResultsDescription")}
             />
           ) : (
             <StateView
+              icon="search"
               title={t("search.hintTitle")}
               description={t("search.hintDescription")}
             />
           )
         }
         renderItem={({ item }) => (
-          <MedicineCard
-            item={item}
-            onPress={() =>
-              router.push({
-                pathname: "/medicine/[id]",
-                params: { id: String(item.id) },
-              })
-            }
-          />
+          <View className="mb-3">
+            <MedicineCard
+              item={item}
+              onPress={() =>
+                router.push({
+                  pathname: "/medicine/[id]",
+                  params: { id: String(item.id) },
+                })
+              }
+            />
+          </View>
         )}
       />
     </>
