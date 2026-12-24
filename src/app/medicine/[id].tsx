@@ -62,7 +62,6 @@ export default function MedicineDetailsScreen() {
   return (
     <MedicineDetailsView
       details={data}
-      onEdit={openEdit}
       onDelete={handleDelete}
       onAddPackage={() =>
         router.push({
